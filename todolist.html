@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Do List</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to right,#fa26da,#872554);
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#9d0faa;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#a41683;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2196f3;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    background:#f5f5f5;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+    font-size:16px;
+    transition:0.3s;
+    word-wrap:break-word;
+}
+
+li:hover{
+    background:#e8e8e8;
+    transform:translateX(5px);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 To Do List</h1>
+
+    <input type="text" id="task" placeholder="Enter a task">
+    
+    <button onclick="todolist()">Add Task</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+function todolist(){
+
+    var task = document.getElementById("task").value;
+
+    if(task.trim() === ""){
+        alert("Please enter a task!");
+        return;
+    }
+
+    var li = document.createElement("li");
+    li.textContent = task;
+
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("task").value = "";
+}
+</script>
+
+</body>
+</html>
