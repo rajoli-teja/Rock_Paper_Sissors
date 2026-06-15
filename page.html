@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+body{
+    background-color: lightblue;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    margin-top: 80px;
+}
+
+h2{
+    color: darkblue;
+}
+
+button{
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: blue;
+    color: white;
+}
+
+button:hover{
+    background-color: darkblue;
+}
+
+.choices{
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.circle{
+    text-align: center;
+}
+
+.circle div{
+    width: 120px;
+    height: 120px;
+    border: 3px solid black;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#result{
+    margin-top: 30px;
+    font-size: 28px;
+    color: red;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Rock Paper Scissors</h2>
+
+<button onclick="play('rock')">Rock</button>
+<button onclick="play('paper')">Paper</button>
+<button onclick="play('scissors')">Scissors</button>
+
+<div class="choices">
+    
+    <div class="circle">
+        <h3>User Choice</h3>
+        <div id="userChoice">?</div>
+    </div>
+
+    <div class="circle">
+        <h3>System Choice</h3>
+        <div id="systemChoice">?</div>
+    </div>
+
+</div>
+
+<h4 id="result"></h4>
+
+<script>
+function play(user){
+
+    const choices = ['rock','paper','scissors'];
+    const comp = choices[Math.floor(Math.random()*3)];
+
+    document.getElementById("userChoice").innerHTML = user;
+    document.getElementById("systemChoice").innerHTML = comp;
+
+    if(user == comp){
+        document.getElementById("result").innerHTML = "DRAW";
+    }
+    else if(
+        (user == "rock" && comp == "scissors") ||
+        (user == "paper" && comp == "rock") ||
+        (user == "scissors" && comp == "paper")
+    ){
+        document.getElementById("result").innerHTML = "YOU WIN 🎉";
+    }
+    else{
+        document.getElementById("result").innerHTML = "YOU LOSE 😔";
+    }
+}
+</script>
+
+</body>
+</html>
